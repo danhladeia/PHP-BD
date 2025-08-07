@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectando PHP/HTML ao Banco de Dados</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .full-code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0 40px 0;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            position: relative;
+            border-left: 5px solid #4CAF50;
+            line-height: 1.6;
+        }
+        
+        .full-code::before {
+            content: "📄 Código Completo";
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .line-explanation {
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .line-header {
+            background: #f5f5f5;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .line-number {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 12px;
+        }
+        
+        .line-title {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .line-code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px 20px;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            border-bottom: 1px solid #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .line-detail {
+            padding: 20px;
+            background: #fafafa;
+        }
+        
+        .detail-section {
+            margin-bottom: 15px;
+        }
+        
+        .detail-title {
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-title::before {
+            content: "▶";
+            margin-right: 8px;
+            color: #4CAF50;
+        }
+        
+        .detail-list {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .detail-list li {
+            margin-bottom: 5px;
+        }
+        
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .code-part {
+            background: #e8f5e9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🔗 Conectando PHP/HTML ao Banco de Dados</h1>
+        <p>Explicação detalhada linha por linha do código PHP para conexão com MySQL</p>
+    </div>
+    
+    <div class="content">
+        
+        <div class="full-code">
+<span style="color: #858585;">55</span>  <span style="color: #569cd6;">&lt;?php</span><br>
+<span style="color: #858585;">56</span>      <span style="color: #6a9955;">// Conexão com o banco de dados (PDO já é seguro contra injeção de SQL)</span><br>
+<span style="color: #858585;">57</span>      <span style="color: #9cdcfe;">$conn</span> = <span style="color: #c586c0;">new</span> <span style="color: #4ec9b0;">PDO</span>(<span style="color: #ce9178;">"mysql:host=localhost; dbname=hardware_db"</span>, <span style="color: #ce9178;">"root"</span>, <span style="color: #ce9178;">""</span>);<br>
+<span style="color: #858585;">58</span>      <span style="color: #9cdcfe;">$conn</span>-><span style="color: #dcdcaa;">setAttribute</span>(<span style="color: #4fc1ff;">PDO::ATTR_ERRMODE</span>, <span style="color: #4fc1ff;">PDO::ERRMODE_EXCEPTION</span>);<br>
+<span style="color: #858585;">59</span>  <br>
+<span style="color: #858585;">60</span>      <span style="color: #6a9955;">// Consulta SQL</span><br>
+<span style="color: #858585;">61</span>      <span style="color: #9cdcfe;">$sql</span> = <span style="color: #ce9178;">"SELECT * FROM produtos"</span>;<br>
+<span style="color: #858585;">62</span>      <span style="color: #9cdcfe;">$stmt</span> = <span style="color: #9cdcfe;">$conn</span>-><span style="color: #dcdcaa;">prepare</span>(<span style="color: #9cdcfe;">$sql</span>);<br>
+<span style="color: #858585;">63</span>      <span style="color: #9cdcfe;">$stmt</span>-><span style="color: #dcdcaa;">execute</span>();<br>
+<span style="color: #858585;">64</span>      <span style="color: #9cdcfe;">$produtos</span> = <span style="color: #9cdcfe;">$stmt</span>-><span style="color: #dcdcaa;">fetchAll</span>(<span style="color: #4fc1ff;">PDO::FETCH_ASSOC</span>);<br>
+<span style="color: #858585;">65</span>  <br>
+<span style="color: #858585;">66</span>      <span style="color: #6a9955;">// Exibição dos dados</span><br>
+<span style="color: #858585;">67</span>      <span style="color: #c586c0;">foreach</span> (<span style="color: #9cdcfe;">$produtos</span> <span style="color: #c586c0;">as</span> <span style="color: #9cdcfe;">$produto</span>) {<br>
+<span style="color: #858585;">68</span>          <span style="color: #dcdcaa;">echo</span> <span style="color: #ce9178;">'&lt;div class="produto"&gt;'</span>;<br>
+<span style="color: #858585;">69</span>              <span style="color: #dcdcaa;">echo</span> <span style="color: #ce9178;">'&lt;strong&gt;ID: '</span> . <span style="color: #9cdcfe;">$produto</span>[<span style="color: #ce9178;">'id'</span>] . <span style="color: #ce9178;">'&lt;/strong&gt;&lt;br&gt;'</span>;<br>
+<span style="color: #858585;">70</span>              <span style="color: #dcdcaa;">echo</span> <span style="color: #ce9178;">'&lt;h3&gt;'</span> . <span style="color: #9cdcfe;">$produto</span>[<span style="color: #ce9178;">'nome'</span>] . <span style="color: #ce9178;">'&lt;/h3&gt;'</span>;<br>
+<span style="color: #858585;">71</span>              <span style="color: #dcdcaa;">echo</span> <span style="color: #ce9178;">'&lt;p&gt;'</span> . <span style="color: #9cdcfe;">$produto</span>[<span style="color: #ce9178;">'descricao'</span>] . <span style="color: #ce9178;">'&lt;/p&gt;'</span>;<br>
+<span style="color: #858585;">72</span>              <span style="color: #dcdcaa;">echo</span> <span style="color: #ce9178;">'&lt;span class="preco"&gt;R$ '</span> . <span style="color: #9cdcfe;">$produto</span>[<span style="color: #ce9178;">'preco'</span>] . <span style="color: #ce9178;">'&lt;/span&gt;'</span>;<br>
+<span style="color: #858585;">73</span>          <span style="color: #dcdcaa;">echo</span> <span style="color: #ce9178;">'&lt;/div&gt;'</span>;<br>
+<span style="color: #858585;">74</span>      }<br>
+<span style="color: #858585;">75</span>  <span style="color: #569cd6;">?&gt;</span><br>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">01</div>
+                <div class="line-title">Abertura do PHP</div>
+            </div>
+            <div class="line-code">&lt;?php</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Abre o bloco de código PHP dentro do HTML. Tudo que vem depois desta tag será interpretado como código PHP pelo servidor.</p>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Importante:</strong> O PHP é executado no servidor antes de enviar a página para o navegador do usuário.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">02</div>
+                <div class="line-title">Comentário Explicativo</div>
+            </div>
+            <div class="line-code">// Conexão com o banco de dados (PDO já é seguro contra injeção de SQL)</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Comentário que explica o que o código fará. Comentários começam com <span class="code-part">//</span> e não são executados.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Por que usar comentários</div>
+                    <ul class="detail-list">
+                        <li>Documenta o código para outros programadores</li>
+                        <li>Ajuda a lembrar o que cada parte faz</li>
+                        <li>Facilita manutenção futura</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">03</div>
+                <div class="line-title">Criação da Conexão PDO</div>
+            </div>
+            <div class="line-code">$conn = new PDO("mysql:host=localhost; dbname=hardware_db", "root", "");</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Cria uma nova conexão com o banco de dados MySQL usando PDO (PHP Data Objects).</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Parâmetros detalhados</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">$conn</span> - Variável que armazenará a conexão</li>
+                        <li><span class="code-part">new PDO()</span> - Cria nova instância da classe PDO</li>
+                        <li><span class="code-part">mysql:</span> - Tipo de banco de dados</li>
+                        <li><span class="code-part">host=localhost</span> - Servidor (computador local)</li>
+                        <li><span class="code-part">dbname=hardware_db</span> - Nome do banco</li>
+                        <li><span class="code-part">"root"</span> - Nome do usuário</li>
+                        <li><span class="code-part">""</span> - Senha (vazia neste caso)</li>
+                    </ul>
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ Segurança:</strong> Em produção, nunca deixe a senha vazia e use usuários com permissões limitadas.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">04</div>
+                <div class="line-title">Configuração de Erro</div>
+            </div>
+            <div class="line-code">$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Configura o PDO para lançar exceções quando ocorrer erro, facilitando a identificação de problemas.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Parâmetros</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">setAttribute()</span> - Define um atributo da conexão</li>
+                        <li><span class="code-part">PDO::ATTR_ERRMODE</span> - Tipo: modo de erro</li>
+                        <li><span class="code-part">PDO::ERRMODE_EXCEPTION</span> - Valor: lançar exceções</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Benefício:</strong> Facilita debug mostrando erros detalhados quando algo dá errado.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">05</div>
+                <div class="line-title">Comentário da Seção</div>
+            </div>
+            <div class="line-code">// Consulta SQL</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Comentário indicando o início da seção de consulta ao banco de dados.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">06</div>
+                <div class="line-title">Definição da Query SQL</div>
+            </div>
+            <div class="line-code">$sql = "SELECT * FROM produtos";</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Define a consulta SQL que será executada no banco de dados.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Comando SQL detalhado</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">SELECT</span> - Comando para buscar dados</li>
+                        <li><span class="code-part">*</span> - Asterisco significa "todos os campos"</li>
+                        <li><span class="code-part">FROM produtos</span> - Da tabela chamada "produtos"</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Resultado:</strong> Esta query buscará todos os registros (linhas) e todos os campos (colunas) da tabela produtos.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">07</div>
+                <div class="line-title">Preparação da Consulta</div>
+            </div>
+            <div class="line-code">$stmt = $conn->prepare($sql);</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Prepara a consulta SQL para execução segura.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Detalhes técnicos</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">$stmt</span> - Statement (declaração preparada)</li>
+                        <li><span class="code-part">prepare()</span> - Método que prepara a query</li>
+                        <li><span class="code-part">$sql</span> - A query definida na linha anterior</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Segurança:</strong> Prepare statements protegem contra SQL Injection, mesmo que não tenhamos parâmetros aqui.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">08</div>
+                <div class="line-title">Execução da Consulta</div>
+            </div>
+            <div class="line-code">$stmt->execute();</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Executa a consulta preparada no banco de dados.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Processo interno</div>
+                    <ul class="detail-list">
+                        <li>Envia a query para o servidor MySQL</li>
+                        <li>MySQL processa e executa a consulta</li>
+                        <li>Resultados ficam disponíveis para busca</li>
+                        <li>Retorna true se executou com sucesso</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">09</div>
+                <div class="line-title">Busca dos Resultados</div>
+            </div>
+            <div class="line-code">$produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Busca TODOS os resultados da consulta e armazena na variável $produtos.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Parâmetros explicados</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">fetchAll()</span> - Busca todas as linhas de resultado</li>
+                        <li><span class="code-part">PDO::FETCH_ASSOC</span> - Formato: array associativo</li>
+                        <li><span class="code-part">$produtos</span> - Array que receberá os dados</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Formato resultado:</strong> Array associativo permite acessar dados como $produto['nome'], $produto['preco'], etc.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">10</div>
+                <div class="line-title">Comentário da Exibição</div>
+            </div>
+            <div class="line-code">// Exibição dos dados</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Comentário indicando início da seção que exibirá os dados em HTML.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">11</div>
+                <div class="line-title">Loop Foreach</div>
+            </div>
+            <div class="line-code">foreach ($produtos as $produto) {</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Inicia um loop que percorre cada produto do array $produtos.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Sintaxe detalhada</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">foreach</span> - Tipo de loop para arrays</li>
+                        <li><span class="code-part">$produtos</span> - Array a ser percorrido</li>
+                        <li><span class="code-part">as</span> - Palavra-chave do foreach</li>
+                        <li><span class="code-part">$produto</span> - Variável para cada item</li>
+                        <li><span class="code-part">{</span> - Início do bloco de repetição</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Funcionamento:</strong> A cada volta do loop, $produto recebe um produto diferente do array.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">12</div>
+                <div class="line-title">Abertura da Div Produto</div>
+            </div>
+            <div class="line-code">echo '&lt;div class="produto"&gt;';</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Imprime o HTML de abertura de uma div com classe "produto".</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Detalhes</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">echo</span> - Comando para imprimir texto</li>
+                        <li><span class="code-part">'...'</span> - String (texto) a ser impressa</li>
+                        <li><span class="code-part">class="produto"</span> - Classe CSS para estilização</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">13</div>
+                <div class="line-title">Exibição do ID</div>
+            </div>
+            <div class="line-code">echo '&lt;strong&gt;ID: ' . $produto['id'] . '&lt;/strong&gt;&lt;br&gt;';</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Imprime o ID do produto em negrito, seguido de quebra de linha.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Concatenação explicada</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">'&lt;strong&gt;ID: '</span> - Texto fixo em HTML</li>
+                        <li><span class="code-part">.</span> - Operador de concatenação</li>
+                        <li><span class="code-part">$produto['id']</span> - Valor do campo id</li>
+                        <li><span class="code-part">.</span> - Outro operador de concatenação</li>
+                        <li><span class="code-part">'&lt;/strong&gt;&lt;br&gt;'</span> - Fechamento e quebra linha</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Resultado:</strong> Produz algo como "&lt;strong&gt;ID: 1&lt;/strong&gt;&lt;br&gt;" no HTML final.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">14</div>
+                <div class="line-title">Exibição do Nome</div>
+            </div>
+            <div class="line-code">echo '&lt;h3&gt;' . $produto['nome'] . '&lt;/h3&gt;';</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Imprime o nome do produto como título de nível 3 (h3).</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Estrutura</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">&lt;h3&gt;</span> - Tag HTML para título</li>
+                        <li><span class="code-part">$produto['nome']</span> - Nome do produto do banco</li>
+                        <li><span class="code-part">&lt;/h3&gt;</span> - Fechamento da tag</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">15</div>
+                <div class="line-title">Exibição da Descrição</div>
+            </div>
+            <div class="line-code">echo '&lt;p&gt;' . $produto['descricao'] . '&lt;/p&gt;';</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Imprime a descrição do produto como parágrafo.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Elementos</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">&lt;p&gt;</span> - Tag HTML para parágrafo</li>
+                        <li><span class="code-part">$produto['descricao']</span> - Descrição do banco</li>
+                        <li><span class="code-part">&lt;/p&gt;</span> - Fechamento da tag</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">16</div>
+                <div class="line-title">Exibição do Preço</div>
+            </div>
+            <div class="line-code">echo '&lt;span class="preco"&gt;R$ ' . $produto['preco'] . '&lt;/span&gt;';</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Imprime o preço do produto com símbolo da moeda, usando span com classe CSS.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Componentes</div>
+                    <ul class="detail-list">
+                        <li><span class="code-part">&lt;span class="preco"&gt;</span> - Tag com classe CSS</li>
+                        <li><span class="code-part">R$ </span> - Símbolo do Real brasileiro</li>
+                        <li><span class="code-part">$produto['preco']</span> - Valor do preço</li>
+                        <li><span class="code-part">&lt;/span&gt;</span> - Fechamento da tag</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">17</div>
+                <div class="line-title">Fechamento da Div</div>
+            </div>
+            <div class="line-code">echo '&lt;/div&gt;';</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Fecha a div do produto que foi aberta na linha 12.</p>
+                </div>
+                <div class="highlight-box">
+                    <strong>💡 Importante:</strong> Toda tag HTML aberta deve ser fechada para manter a estrutura correta.
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">18</div>
+                <div class="line-title">Fechamento do Loop</div>
+            </div>
+            <div class="line-code">}</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Fecha o bloco do foreach. O loop continuará até percorrer todos os produtos.</p>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">Fluxo</div>
+                    <ul class="detail-list">
+                        <li>Volta para o início do foreach</li>
+                        <li>Pega próximo produto do array</li>
+                        <li>Executa linhas 12-17 novamente</li>
+                        <li>Para quando não houver mais produtos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="line-explanation">
+            <div class="line-header">
+                <div class="line-number">19</div>
+                <div class="line-title">Fechamento do PHP</div>
+            </div>
+            <div class="line-code">?&gt;</div>
+            <div class="line-detail">
+                <div class="detail-section">
+                    <div class="detail-title">O que faz</div>
+                    <p>Fecha o bloco PHP. Após esta tag, pode-se continuar com HTML normal.</p>
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ Dica:</strong> Se o arquivo termina com PHP, a tag de fechamento ?&gt; é opcional e muitas vezes omitida.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
